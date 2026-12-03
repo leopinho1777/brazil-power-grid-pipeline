@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(*.tfvars)",
+      "Read(*.tfstate)",
+      "Read(*.tfstate.*)",
+      "Read(.databrickscfg)"
+    ],
+    "ask": [
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(databricks bundle deploy *)",
+      "Bash(databricks bundle destroy *)",
+      "Bash(az *)",
+      "Bash(git push *)"
+    ]
+  }
+}
