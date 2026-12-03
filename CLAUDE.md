@@ -56,7 +56,7 @@ Terraform and GitHub Actions on real data, at zero or near-zero cost.
 - Never run `terraform apply`/`destroy`, deploy to Azure, or `git push` without my
   explicit OK in the conversation. Point out any action that may cost money.
 - Suggest commit messages (Conventional Commits); I make the commits.
-- Talk to me in Brazilian Portuguese. Code, comments, commits and docs in English.
+- Talk to me in English. Code, comments, commits and docs in English.
 
 ## Session log
 When I ask to close the session, update `PROGRESS.md` (what was done, open
