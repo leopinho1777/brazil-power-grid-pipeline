@@ -6,11 +6,19 @@ into a Databricks lakehouse with Delta tables, orchestrated by Airflow, deployed
 with CI/CD and IaC. Goal: practice Docker, Airflow, Lakeflow pipelines, Delta,
 Terraform and GitHub Actions on real data, at zero or near-zero cost.
 
+## Scope
+- **Analytical goal:** generation mix vs load per subsystem, hourly and daily.
+- **Data:** ONS balance and per-plant datasets from 2021 (`docs/adr/0001`).
+  Domain terms are defined in `GLOSSARY.md`.
+- **Later extension:** curtailment. Keep subsystem and timestamp keys joinable.
+
 ## Architecture (target)
 - **Ingestion:** Python script in a Docker container. Downloads ONS files and
   uploads them to a Unity Catalog Volume via the Databricks API/CLI.
 - **Orchestration:** Airflow, run locally with Docker Compose. Triggers ingestion
   and the Databricks job. Airflow is the only orchestrator (no Azure Data Factory).
+  The DAG runs daily, catches up missed days and reloads files whose modification
+  date changed. Loads must be idempotent.
 - **Transformation:** one Lakeflow Spark Declarative Pipeline, bronze → silver → gold
   Delta tables, with expectations for data quality. Python and SQL only.
 - **CI/CD:** GitHub Actions — lint, tests, deploy with Databricks Asset Bundles.
@@ -19,9 +27,15 @@ Terraform and GitHub Actions on real data, at zero or near-zero cost.
 
 ## Phases
 1. **Build everything on Databricks Free Edition** ($0). This is where most work happens.
-2. **Azure sprint** (short, time-boxed): provision with `terraform apply`, land raw
-   data in ADLS, connect via Unity Catalog external location, prove it works,
-   capture evidence, then `terraform destroy`.
+   About 6 weeks at 8 h/week, no hard deadline. Done when:
+   - an Airflow run produces gold tables with expectations
+   - tests pass and GitHub Actions deploys the bundle
+   - Terraform manages some workspace resources
+   - the README has an architecture diagram and one simple dashboard exists
+2. **Azure sprint** (at most 2 days of provisioned resources, US$20 spending target,
+   not enforced by Azure): provision with `terraform apply`, land raw data in ADLS,
+   connect via Unity Catalog external location, prove it works, capture evidence,
+   then `terraform destroy`.
 
 ## Known constraints — design around these
 - Free Edition is serverless only; no custom clusters. No R or Scala.
@@ -60,5 +74,5 @@ Terraform and GitHub Actions on real data, at zero or near-zero cost.
 
 ## Session log
 When I ask to close the session, update `PROGRESS.md` (what was done, open
-issues, next step; max 5 lines) and propose entries for `docs/decisions.md`
-(one line each: decision + why) for my approval. Don't update either file otherwise.
+issues, next step; max 5 lines) and propose ADRs for `docs/adr/` and terms for
+`GLOSSARY.md` for my approval. Don't update `PROGRESS.md` otherwise.
