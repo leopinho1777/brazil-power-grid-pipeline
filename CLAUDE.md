@@ -72,6 +72,27 @@ Terraform and GitHub Actions on real data, at zero or near-zero cost.
 - Suggest commit messages (Conventional Commits); I make the commits.
 - Talk to me in English. Code, comments, commits and docs in English.
 
+## Branches
+- Never edit files on `main`. Exception: `PROGRESS.md` and ADR/GLOSSARY updates
+  at session close.
+- Before the first edit of every task, run `git branch --show-current` and
+  `git status --short`.
+- Name: `<type>/<kebab-case-slug>`, type from Conventional Commits
+  (`feat`, `fix`, `docs`, `chore`, `ci`, `infra`, `test`, `refactor`).
+  One branch per approved plan step.
+- Propose a new branch when: a plan was just approved; the change is unrelated
+  to the current branch's scope; or the current branch already merged or no
+  longer matches its purpose.
+- Wrong-branch warning, before editing, in this format:
+  > **Branch check:** on `X`, but this task belongs on `Y`, because [reason].
+  > Suggested: `git switch -c Y`
+
+  Then wait for my OK. Don't switch, create, merge, delete or push branches
+  on my behalf.
+- If uncommitted changes exist when proposing a switch, list them and say
+  they will carry over.
+- When a branch's work is done, say so and suggest the merge/PR; I do it.
+
 ## What to do after every plan session
 - After I approve a plan and before we execute it, create a new entry in `docs/adr/`
   with the decisions that were made and the plan. Follow the format of the existing ADRs:
