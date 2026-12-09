@@ -72,6 +72,25 @@ Terraform and GitHub Actions on real data, at zero or near-zero cost.
 - Suggest commit messages (Conventional Commits); I make the commits.
 - Talk to me in English. Code, comments, commits and docs in English.
 
+## What to do after every plan session
+- After I approve a plan and before we execute it, create a new entry in `docs/adr/`
+  with the decisions that were made and the plan. Follow the format of the existing ADRs:
+  - **File:** `docs/adr/NNNN-kebab-case-slug.md`, NNNN = next 4-digit number. Read the
+    directory first. No frontmatter, no status, no date.
+  - **Title:** `# ` plus a short phrase naming the decision (e.g. "Keep every raw file
+    revision"). No "ADR N:" prefix.
+  - **Opening paragraph (no heading):** 2-3 sentences with the context, the decision
+    and the reason. Say "we".
+  - **`## Considered Options`:** bullets as `**Option**: why rejected`. Only options
+    that were really weighed.
+  - **`## Consequences`:** one short paragraph with the costs, the trade-offs and
+    anything still open or untested.
+  - Use terms from `GLOSSARY.md`, bolded (e.g. **Revision**). Code identifiers in
+    backticks. English. Keep it to about 15 lines; link other ADRs by number instead
+    of repeating them.
+  - If the plan has several independent decisions, write one ADR per decision. Put
+    the plan (up to 5 bullets) in a `## Plan` section after `## Consequences`.
+
 ## Session log
 When I ask to close the session, update `PROGRESS.md` (what was done, open
 issues, next step; max 5 lines) and propose ADRs for `docs/adr/` and terms for
