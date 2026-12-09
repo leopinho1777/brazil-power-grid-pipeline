@@ -17,5 +17,18 @@
       "Bash(az *)",
       "Bash(git push *)"
     ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "b=$(git branch --show-current 2>/dev/null); echo \"Current git branch: ${b:-detached HEAD}\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
